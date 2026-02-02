@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>khoa tinh yeu</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(270deg, #ffbfd6, #f98bb5, #ff99cc, #ff6699);
+      background-size: 800% 800%;
+      animation: gradientMove 20s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .lock {
+      background: linear-gradient(145deg, #ff88af, #ff5f92);
+      width: 280px;
+      height: 260px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25),
+                  inset 2px 2px 5px rgba(255,255,255,0.5),
+                  inset -3px -3px 6px rgba(0,0,0,0.2);
+      text-align: center;
+      padding-top: 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .lock.shake {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .lock::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 90px;
+      border: 12px solid #e6e6e6;
+      border-bottom: none;
+      border-radius: 60px 60px 0 0;
+      background: transparent;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15) inset;
+    }
+
+    .digits {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .wheel-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wheel {
+      width: 60px;
+      height: 80px;
+      background: #5c3d2e;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.6),
+                  0 3px 6px rgba(0,0,0,0.25);
+      color: white;
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      margin: 5px 0;
+    }
+
+    .numbers {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      transition: top 0.25s ease;
+    }
+
+    .number {
+      height: 80px;
+      line-height: 80px;
+    }
+
+    .btn {
+      background: #fff0f5;
+      border: none;
+      border-radius: 6px;
+      padding: 2px 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: #ffe6ef;
+      transform: scale(1.1);
+    }
+
+    .check-btn {
+      background: #99CCFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: 0.2s;
+    }
+
+    .check-btn:hover {
+      background: #ff4081;
+      transform: scale(1.05);
+    }
+
+    .message {
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .open {
+      color: #ffff99;
+      font-size: 20px;
+      animation: glow 1s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff, 0 0 10px #ff66a6; }
+      to { text-shadow: 0 0 15px #fff, 0 0 25px #ff4081; }
+    }
+
+    .heart-burst {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4081;
+      transform: rotate(-45deg);
+      pointer-events: none;
+      z-index: 15;
+      animation: heartBurst 1s ease-out forwards;
+      box-shadow: 0 0 10px rgba(255, 64, 129, 0.7);
+    }
+
+    .heart-burst::before,
+    .heart-burst::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4081;
+      border-radius: 50%;
+    }
+
+    .heart-burst::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart-burst::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes heartBurst {
+      0% {
+        transform: translate(0, 0) rotate(-45deg) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) rotate(-45deg) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 15;
+      animation: confettiFall 2s ease-out forwards;
+    }
+
+    .confetti.heart {
+      background: linear-gradient(135deg, #ff4081, #ff99cc);
+      transform: rotate(-45deg);
+    }
+
+    .confetti.heart::before,
+    .confetti.heart::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, #ff4081, #ff99cc);
+      border-radius: 50%;
+    }
+
+    .confetti.heart::before {
+      top: -5px;
+      left: 0;
+    }
+
+    .confetti.heart::after {
+      left: 5px;
+      top: 0;
+    }
+
+    .confetti.square {
+      background: linear-gradient(135deg, #ff6699, #ffe6ef);
+    }
+
+    .confetti.circle {
+      background: linear-gradient(135deg, #ff99cc, #ff4081);
+      border-radius: 50%;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) rotate(var(--rotate)) scale(0.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="lock">
+    <div class="digits">
+      <div class="wheel-container">
+        <button class="btn" onclick="spin(0,-1)">⬆</button>
+        <div class="wheel"><div class="numbers"></div></div>
+        <button class="btn" onclick="spin(0,1)">⬇</button>
+      </div>
+      <div class="wheel-container">
+        <button class="btn" onclick="spin(1,-1)">⬆</button>
+        <div class="wheel"><div class="numbers"></div></div>
+        <button class="btn" onclick="spin(1,1)">⬇</button>
+      </div>
+      <div class="wheel-container">
+        <button class="btn" onclick="spin(2,-1)">⬆</button>
+        <div class="wheel"><div class="numbers"></div></div>
+        <button class="btn" onclick="spin(2,1)">⬇</button>
+      </div>
+    </div>
+    <button class="check-btn" onclick="check()">Nhấn Vào Đây</button>
+    <div class="message" id="msg"></div>
+  </div>
+
+  <script>
+    const wheels = [...document.querySelectorAll(".numbers")].map(el => ({
+      el, value: 0
+    }));
+
+    wheels.forEach(w => {
+      let html = "";
+      for (let i = 0; i < 20; i++) {
+        html += `<div class="number">${i % 10}</div>`;
+      }
+      w.el.innerHTML = html;
+      updateWheel(w);
+    });
+
+    function updateWheel(w) {
+      w.el.style.top = -(w.value * 80) + "px";
+    }
+
+    const code = [2, 0, 5];
+
+    function check() {
+      const vals = wheels.map(w => w.value % 10);
+      const msg = document.getElementById("msg");
+      const lock = document.querySelector(".lock");
+      if (vals[0] === code[0] && vals[1] === code[1] && vals[2] === code[2]) {
+        msg.textContent = "hehhe đúng ời 💘";
+        msg.classList.add("open");
+        lock.classList.remove("shake");
+        createHeartBurst();
+        createConfetti();
+        setTimeout(() => {
+          window.location.href = "gif.html"; // Replace with your HTML file path
+        }, 2000);
+      } else {
+        msg.textContent = "Sai roiii nhập lại de 😔";
+        msg.classList.remove("open");
+        lock.classList.add("shake");
+        setTimeout(() => {
+          lock.classList.remove("shake");
+        }, 500);
+      }
+    }
+
+    function spin(index, dir) {
+      let w = wheels[index];
+      w.value = (w.value + dir + 10) % 10;
+      updateWheel(w);
+    }
+
+    wheels.forEach((w, i) => {
+      w.el.parentElement.addEventListener("wheel", e => {
+        e.preventDefault();
+        if (e.deltaY > 0) {
+          spin(i, 1);
+        } else {
+          spin(i, -1);
+        }
+      });
+    });
+
+    function createHeartBurst() {
+      const lock = document.querySelector(".lock");
+      const rect = lock.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart-burst");
+        heart.style.left = centerX + "px";
+        heart.style.top = centerY + "px";
+        heart.style.setProperty('--x', (Math.random() * 200 - 100) + "px");
+        heart.style.setProperty('--y', (Math.random() * 200 - 100) + "px");
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.remove();
+        }, 1000);
+      }
+    }
+
+    function createConfetti() {
+      const lock = document.querySelector(".lock");
+      const rect = lock.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const types = ['heart', 'square', 'circle'];
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement("div");
+        const type = types[Math.floor(Math.random() * types.length)];
+        confetti.classList.add("confetti", type);
+        confetti.style.left = centerX + "px";
+        confetti.style.top = centerY + "px";
+        confetti.style.setProperty('--x', (Math.random() * 300 - 150) + "px");
+        confetti.style.setProperty('--y', (Math.random() * 300 - 150) + "px");
+        confetti.style.setProperty('--rotate', (Math.random() * 360) + "deg");
+        document.body.appendChild(confetti);
+        setTimeout(() => {
+          confetti.remove();
+        }, 2000);
+      }
+    }
+
+    // Sparkling particles effect
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const particles = [];
+    for (let i = 0; i < 80; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.3,
+        dy: (Math.random() - 0.5) * 0.3,
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255,0.8)";
+        ctx.fill();
+
+        // Move particles
+        p.x += p.dx;
+        p.y += p.dy;
+
+        // Reset if out of bounds
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>

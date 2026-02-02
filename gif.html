@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tặng người yêu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background-color: #ffe6f0;
+            font-family: 'Patrick Hand', cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .typing-text {
+            font-size: 2em;
+            color: #ff4081;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid #ff4081;
+            width: 0;
+            animation: typing 3s steps(30, end) forwards, blink 0.8s step-end infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes typing {
+            from {
+                width: 0
+            }
+            to {
+                width: 22ch
+            }
+        }
+        
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 40px;
+            margin: 10px 0;
+        }
+        
+        button {
+            padding: 12px 24px;
+            font-size: 1.2em;
+            background-color: #ff99cc;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.2s ease;
+        }
+        
+        button:hover {
+            transform: scale(1.1);
+        }
+        
+        .response-text {
+            font-size: 1.8em;
+            color: #e91e63;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .gif-pic {
+            margin-top: 20px;
+            max-height: 30vh;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 192, 203, 0.6);
+        }
+        
+        .main-gif {
+            display: none;
+            margin-top: 30px;
+            max-height: 60vh;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 105, 180, 0.7);
+            animation: fadeIn 2s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="typing-text" id="mainText">Cho em ôm một cái nhé 💗</div>
+
+    <div class="buttons" id="choiceButtons">
+        <button onclick="yes()">Có</button>
+        <button onclick="no()">Không</button>
+    </div>
+
+    <img src="boiroi.gif" alt="gif phụ" class="gif-pic">
+
+    <div class="response-text" id="noText">Không cho cũng cứ ôm! 😝</div>
+
+    <img src="om.gif" alt="gif chính" class="main-gif" id="mainGif">
+
+    <script>
+        function yes() {
+            document.getElementById('mainText').style.display = 'none';
+            document.getElementById('choiceButtons').style.display = 'none';
+            document.getElementById('noText').style.display = 'none';
+            document.querySelector('.gif-pic').style.display = 'none';
+            document.getElementById('mainGif').style.display = 'block';
+            setTimeout(() => {
+                window.location.href = "lathu.html"; // Replace with your HTML file path
+            }, 2500);
+        }
+
+        function no() {
+            document.getElementById('choiceButtons').style.display = 'none';
+            const text = document.getElementById('noText');
+            text.style.opacity = 1;
+            setTimeout(() => {
+                document.getElementById('mainText').style.display = 'none';
+                document.querySelector('.gif-pic').style.display = 'none';
+                document.getElementById('mainGif').style.display = 'block';
+                setTimeout(() => {
+                    window.location.href = "lathu.html"; // Replace with your HTML file path
+                }, 2500); // 3s after main GIF appears (total 5s from click)
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

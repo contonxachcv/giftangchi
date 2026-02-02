@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tâm Thư</title>
+    <style>
+        .polaroid {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: #fff;
+            border: 6px solid #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+            overflow: hidden;
+            z-index: 2;
+            opacity: 0; /* Ẩn ban đầu */
+            animation: photoFadeIn 0.9s ease forwards;
+        }
+
+    
+        .photo1 { left: -80px; top: -110px; --rotate: -9deg; animation-delay: 0.2s; }
+        .photo2 { left: 80px; top: -100px; --rotate: 11deg; animation-delay: 0.4s; }
+        .photo3 { right: -60px; top: -110px; --rotate: 10deg; animation-delay: 0.6s; }
+        .photo4 { left: -90px; top: 120px; --rotate: -4deg; animation-delay: 0.8s; }
+        .photo5 { right: -140px; top: 140px; --rotate: 10deg; animation-delay: 1s; }
+        .photo6 { left: -100px; bottom: -80px; --rotate: 8deg; animation-delay: 1.2s; }
+        .photo7 { right: -100px; bottom: -90px; --rotate: -20deg; animation-delay: 1.4s; }
+        .photo8 { left: 80px; bottom: -100px; --rotate: -6deg; animation-delay: 1.6s; }
+        @keyframes photoFadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.8) rotate(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(var(--rotate));
+            }
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe4e1; /* Nền hồng phấn */
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .letter-container {
+            background-color: #FFF5EE; /* Nền thư trắng hồng nhạt */
+            width: 250px;
+            max-width: 100%;
+            height: 450px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            transform: rotate(1.8deg);
+            justify-content: center;
+            animation: letterFadeIn 1.2s ease;
+            z-index: 1;
+        }
+
+        @keyframes letterFadeIn {
+            0% { opacity: 0; transform: translateY(40px) scale(0.95) rotate(1.8deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(1.8deg); }
+        }
+
+        .letter-body {
+            line-height: 1.8;
+            color: #DB7093;
+            font-size: 23px;
+            text-align: justify;
+            padding: 10px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transform: rotate(1.2deg);
+            transform-origin: center;
+        }
+
+        .letter-body p {
+            margin: 5px 0;
+        }
+        .surprise-button {
+            background-color: #DB7093;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px; /* Giảm từ 20px xuống 10px để nút cao hơn */
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            transition: background-color 0.3s;
+        }
+
+        .surprise-button:hover {
+            background-color: #C71585;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div style="position:relative;width:250px;height:450px;">
+        <div class="polaroid photo1"><img src="anh/anh1.jpg" alt="Ảnh 1" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid photo2"><img src="anh/anh2.jpg" alt="Ảnh 2" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid photo3"><img src="anh/anh3.jpg" alt="Ảnh 3" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid photo4"><img src="anh/anh4.jpg" alt="Ảnh 4" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid photo5"><img src="anh/anh5.jpg" alt="Ảnh 5" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid photo6"><img src="anh/anh6.jpg" alt="Ảnh 6" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid photo7"><img src="anh/anh7.jpg" alt="Ảnh 7" style="width:100%;height:100%;object-fit:cover;"></div>
+        <div class="polaroid photo8"><img src="anh/anh9.jpg" alt="Ảnh 8" style="width:100%;height:100%;object-fit:cover;"></div>
+
+  
+        <div class="letter-container" style="position:absolute;left:0;top:0;right:0;bottom:0;margin:auto;">
+            <div class="letter-body">
+                <p>
+                   👉 “Chúc chị thật nhiều sức khỏe, niềm vui và hạnh phúc. Mong cho mọi ước mơ, dự định đều thành công trọn vẹn. Luôn giữ được nụ cười rạng rỡ, trái tim nhân hậu và tinh thần mạnh mẽ để vượt qua thử thách, đón nhận may mắn, bình an, yêu thương mỗi ngày.
+                </p>
+                <!-- Nút nhấn bất ngờ -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>
